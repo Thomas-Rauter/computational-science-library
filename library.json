@@ -1,0 +1,92 @@
+{
+  "title": "Computational & Statistical Methods Library",
+  "subtitle": "Copyright-free PDF documents on methods for scientific data analysis.",
+  "root": "pdf",
+  "documents": [
+    {
+      "title": "Linear Models in Science",
+      "type": "book",
+      "file": "pdf/stochastics/statistics/regression/Linear_Models_in_Science.pdf",
+      "meta": "An introduction to linear models with a focus on scientific data analysis and interpretation.",
+      "tags": "linear models mixed regression glm"
+    },
+    {
+      "title": "Linear Models with R (2nd ed.) — Julian J. Faraway",
+      "type": "book",
+      "file": "pdf/stochastics/statistics/regression/Linear Models With R 2nd Edition.pdf",
+      "meta": "An applied introduction to classical linear models.",
+      "tags": "linear-models regression diagnostics applied statistics R"
+    },
+    {
+      "title": "Splines",
+      "type": "article",
+      "file": "pdf/stochastics/statistics/regression/splines.pdf",
+      "meta": "Description of B-splines and natural cubic splines.",
+      "tags": "splines B-splines natural-cubic-splines"
+    },
+    {
+      "title": "Maximum Likelihood",
+      "type": "article",
+      "file": "pdf/stochastics/statistics/estimation/maximum_likelihood.pdf",
+      "meta": "An introduction to maximum likelihood estimation for statistical parameter inference.",
+      "tags": "maximum likelihood estimation likelihood inference statistics"
+    },
+    {
+      "title": "t-Test",
+      "type": "article",
+      "file": "pdf/stochastics/statistics/hypothesis_testing/t-test.pdf",
+      "meta": "Step-by-step explanation of the t-test for comparing means and assessing statistical significance.",
+      "tags": "t-test hypothesis testing means student test"
+    },
+    {
+      "title": "F-Test",
+      "type": "article",
+      "file": "pdf/stochastics/statistics/hypothesis_testing/F-test.pdf",
+      "meta": "A structured derivation of the F-test for comparing variances and evaluating nested linear models.",
+      "tags": "f-test anova regression variance model comparison"
+    },
+    {
+      "title": "Levene’s Test",
+      "type": "article",
+      "file": "pdf/stochastics/statistics/hypothesis_testing/Levenes_test.pdf",
+      "meta": "A robust procedure for testing equality of variances across multiple groups before ANOVA or regression.",
+      "tags": "levene test homoscedasticity variance equality brown forsythe"
+    },
+    {
+      "title": "Tests for Categorical Data",
+      "type": "article",
+      "file": "pdf/stochastics/statistics/hypothesis_testing/tests_for_categorical_data.pdf",
+      "meta": "Overview of binomial tests, Fisher’s exact test, and chi-square tests for contingency tables.",
+      "tags": "categorical data binomial test fisher exact chi-square independence"
+    },
+    {
+      "title": "Clustering Methods",
+      "type": "book",
+      "file": "pdf/machine_learning/unsupervised_learning/clustering_methods.pdf",
+      "meta": "Overview of the five most common clustering methods.",
+      "tags": "clustering unsupervised learning kmeans hierarchical dbscan"
+    },
+    {
+      "title": "Probability Distributions Handbook",
+      "type": "article",
+      "file": "pdf/stochastics/probability_theory/Probability_Distributions_Handbook.pdf",
+      "meta": "A concise reference handbook covering discrete, continuous, and mixed probability distributions.",
+      "tags": "distributions probability"
+    },
+    {
+      "title": "Over-Representation and Gene Set Enrichment Analysis",
+      "type": "article",
+      "file": "pdf/bioinformatics/enrichment.pdf",
+      "meta": "An overview of ORA and GSEA methods for functional enrichment analysis.",
+      "tags": "ora fgsea"
+    },
+    {
+      "title": "Logarithm Cheatsheet",
+      "type": "article",
+      "file": "pdf/bioinformatics/logarithm_cheatsheet.pdf",
+      "meta": "An intuitive one-page guide to logarithms with emphasis on log₂ and fold-change interpretation in biology.",
+      "tags": "log logarithm"
+    }
+  ]
+}
+

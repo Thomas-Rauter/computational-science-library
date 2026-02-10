@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>View PDF</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    body { margin: 0; }
+
+    .topbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .topbar a { text-decoration: none; color: inherit; }
+
+    .filename {
+      flex: 1;
+      color: var(--muted);
+      font-size: 14px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    iframe {
+      width: 100%;
+      height: calc(100vh - 52px);
+      border: 0;
+    }
+
+    .btn {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .btn:hover { border-color: #cfcfcf; }
+  </style>
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d0fc42587e140e58a550de159dfdc05"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+
+<body>
+  <div class="topbar">
+    <a class="btn" href="./">← Library</a>
+    <div class="filename" id="name"></div>
+    <a class="btn" id="download" href="#" download>Download</a>
+  </div>
+
+  <iframe id="frame" title="PDF viewer"></iframe>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const file = params.get("file");
+
+    if (!file) {
+      document.body.innerHTML = "<div style='padding:16px'>Missing ?file=pdf/...</div>";
+      throw new Error("Missing file param");
+    }
+
+    // Basic safety: keep viewing inside your repo
+    if (!file.startsWith("pdf/")) {
+      document.body.innerHTML = "<div style='padding:16px'>Invalid file path. Must start with <code>pdf/</code>.</div>";
+      throw new Error("Invalid file path");
+    }
+
+    document.getElementById("frame").src = file;
+    document.getElementById("download").href = file;
+    document.getElementById("name").textContent = file.split("/").pop();
+  </script>
+</body>
+</html>
+

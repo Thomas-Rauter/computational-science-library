@@ -1,0 +1,205 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Computational & Statistical Methods Library</title>
+  <link rel="stylesheet" href="assets/style.css?v=2" />
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d0fc42587e140e58a550de159dfdc05"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1 id="site-title"></h1>
+      <p id="site-subtitle"></p>
+
+      <div class="search">
+        <input id="q" type="search" placeholder="Search documents…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="tree" id="tree-root"></div>
+
+    <footer>
+      <p class="footer-note">
+	  This website is a static host for PDF documents.
+	  Viewing and navigation are handled entirely by your browser’s built-in PDF viewer.
+      </p>
+      <div class="social">
+	<a href="https://github.com/Thomas-Rauter/computational-and-statistical-methods-library"
+	   target="_blank" rel="noopener noreferrer"
+	   aria-label="GitHub repository">
+	  <svg viewBox="0 0 24 24" aria-hidden="true">
+	    <path d="M12 0C5.37 0 0 5.37 0 12
+		     c0 5.3 3.438 9.8 8.205 11.385
+		     .6.113.82-.258.82-.577
+		     0-.285-.01-1.04-.015-2.04
+		     -3.338.724-4.042-1.61-4.042-1.61
+		     -.546-1.387-1.333-1.757-1.333-1.757
+		     -1.09-.745.082-.73.082-.73
+		     1.205.085 1.84 1.236 1.84 1.236
+		     1.07 1.835 2.807 1.305 3.492.998
+		     .108-.776.418-1.305.762-1.605
+		     -2.665-.305-5.467-1.333-5.467-5.93
+		     0-1.31.468-2.38 1.236-3.22
+		     -.124-.303-.536-1.523.117-3.176
+		     0 0 1.008-.322 3.3 1.23
+		     .957-.266 1.983-.399 3.003-.404
+		     1.02.005 2.047.138 3.006.404
+		     2.29-1.552 3.296-1.23 3.296-1.23
+		     .655 1.653.243 2.873.12 3.176
+		     .77.84 1.235 1.91 1.235 3.22
+		     0 4.61-2.807 5.624-5.48 5.92
+		     .43.37.823 1.096.823 2.21
+		     0 1.595-.015 2.88-.015 3.27
+		     0 .32.216.694.825.576
+		     C20.565 21.796 24 17.298 24 12
+		     24 5.37 18.63 0 12 0z"/>
+	  </svg>
+	  <span>GitHub</span>
+	</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const treeRoot = document.getElementById("tree-root");
+    const q = document.getElementById("q");
+
+    function el(tag, attrs = {}, children = []) {
+      const n = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "class") n.className = v;
+        else if (k === "text") n.textContent = v;
+        else if (k.startsWith("data-")) n.setAttribute(k, v);
+        else n.setAttribute(k, v);
+      }
+      for (const c of children)
+        n.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+      return n;
+    }
+
+    function makeFolder(name) {
+      return { kind: "folder", name, children: new Map() };
+    }
+
+    function addDoc(root, rootPrefix, doc) {
+      let path = doc.file.startsWith(rootPrefix + "/")
+        ? doc.file.slice(rootPrefix.length + 1)
+        : doc.file.replace(/^pdf\//, "");
+
+      const parts = path.split("/");
+      let node = root;
+
+      for (let i = 0; i < parts.length - 1; i++) {
+        const p = parts[i];
+        if (!node.children.has(p)) node.children.set(p, makeFolder(p));
+        node = node.children.get(p);
+      }
+
+      node.children.set("\0" + parts.at(-1), { kind: "file", doc });
+    }
+
+    function renderFile(doc) {
+      return el("a", {
+        class: "file",
+        href: `view.html?file=${encodeURIComponent(doc.file)}`,
+        "data-search": (doc.title + " " + (doc.meta || "") + " " + (doc.tags || "")).toLowerCase()
+      }, [
+        el("div", { class: "title" }, [
+	  el("span", { text: doc.title }),
+	  doc.type
+	    ? el("span", { class: `badge badge-${doc.type}`, text: doc.type })
+	    : ""
+	]),
+        el("div", { class: "meta", text: doc.meta || "" })
+      ]);
+    }
+
+    function renderFolder(node, open = false) {
+      const d = el("details", { class: "folder" });
+      if (open) d.open = true;
+
+      d.appendChild(el("summary", { class: "folder-title" }, [
+        el("span", { class: "folder-icon" }),
+        el("span", { class: "folder-name", text: node.name })
+      ]));
+
+      const children = el("div", { class: "children" });
+
+      [...node.children.entries()]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .forEach(([_, child]) => {
+          children.appendChild(
+            child.kind === "folder"
+              ? renderFolder(child)
+              : renderFile(child.doc)
+          );
+        });
+
+      d.appendChild(children);
+      return d;
+    }
+
+    function applySearch(term) {
+      const t = term.toLowerCase().trim();
+      const files = document.querySelectorAll(".file");
+
+      files.forEach(f => {
+        const show = !t || f.dataset.search.includes(t);
+        f.style.display = show ? "block" : "none";
+      });
+
+      document.querySelectorAll("details.folder").forEach(d => {
+        const hasVisible = [...d.querySelectorAll(".file")]
+          .some(f => f.style.display !== "none");
+        d.style.display = hasVisible ? "block" : "none";
+        if (t && hasVisible) d.open = true;
+      });
+    }
+
+    // NEW: default view after clearing search (collapse tree, show all)
+    function resetToTopLevel() {
+      document.querySelectorAll(".file").forEach(f => {
+        f.style.display = "block";
+      });
+
+      document.querySelectorAll("details.folder").forEach(d => {
+        d.style.display = "block";
+        d.open = false;
+      });
+    }
+
+    async function main() {
+      const res = await fetch("./library.json");
+      const lib = await res.json();
+
+      document.getElementById("site-title").textContent = lib.title;
+      document.getElementById("site-subtitle").textContent = lib.subtitle;
+
+      const root = makeFolder(lib.root || "pdf");
+      lib.documents.forEach(d => addDoc(root, lib.root || "pdf", d));
+
+      const rendered = renderFolder(root, true);
+      rendered.querySelector("summary").remove(); // hide root label
+      treeRoot.appendChild(rendered.querySelector(".children"));
+
+      // Search-as-you-type
+      q.addEventListener("input", () => applySearch(q.value));
+
+      // Native clear button (×) on <input type="search">:
+      // reset to the top-level browse view
+      q.addEventListener("search", () => {
+        if (q.value === "") resetToTopLevel();
+      });
+
+      // Initial default state
+      resetToTopLevel();
+    }
+
+    main();
+  </script>
+</body>
+</html>
+

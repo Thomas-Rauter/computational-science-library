@@ -1,8 +1,15 @@
 {
-  "title": "Computational & Statistical Methods Library",
-  "subtitle": "Copyright-free PDF documents on methods for scientific data analysis.",
+  "title": "Scientific Modelling Library",
+  "subtitle": "Copyright-free PDF documents on methods for scientific modelling.",
   "root": "pdf",
   "documents": [
+    {
+      "title": "Scientific Modelling Pillars",
+      "type": "article",
+      "file": "pdf/scientific_modelling_pillars.pdf",
+      "meta": "Overview of the three core paradigms of scientific modelling.",
+      "tags": ""
+    },
     {
       "title": "Linear Models in Science",
       "type": "book",
@@ -23,6 +30,13 @@
       "file": "pdf/stochastics/statistics/regression/splines.pdf",
       "meta": "Description of B-splines and natural cubic splines.",
       "tags": "splines B-splines natural-cubic-splines"
+    },
+    {
+      "title": "Spline Curves",
+      "type": "article",
+      "file": "pdf/stochastics/statistics/regression/spline_curves.pdf",
+      "meta": "Introduction to spline curves as piecewise cubic polynomial curves.",
+      "tags": "splines"
     },
     {
       "title": "Maximum Likelihood",
@@ -67,11 +81,25 @@
       "tags": "clustering unsupervised learning kmeans hierarchical dbscan"
     },
     {
+      "title": "Trees and Tree-Ensembles",
+      "type": "article",
+      "file": "pdf/machine_learning/supervised_learning/trees_and_tree-ensembles.pdf",
+      "meta": "A formal introduction to decision trees and tree-based ensemble methods.",
+      "tags": "decision-trees tree-ensembles random-forests boosting gradient-boosting machine-learning"
+    },
+    {
       "title": "Probability Distributions Handbook",
       "type": "article",
       "file": "pdf/stochastics/probability_theory/Probability_Distributions_Handbook.pdf",
       "meta": "A concise reference handbook covering discrete, continuous, and mixed probability distributions.",
       "tags": "distributions probability"
+    },
+    {
+      "title": "Probability Cheatsheet",
+      "type": "article",
+      "file": "pdf/stochastics/probability_theory/probability_cheatsheet.pdf",
+      "meta": "A concise reference sheet summarizing core probability concepts, distributions, and key results for rapid recall.",
+      "tags": "probability statistics cheatsheet random variables distributions Bayes"
     },
     {
       "title": "Over-Representation and Gene Set Enrichment Analysis",
@@ -86,6 +114,20 @@
       "file": "pdf/bioinformatics/logarithm_cheatsheet.pdf",
       "meta": "An intuitive one-page guide to logarithms with emphasis on log₂ and fold-change interpretation in biology.",
       "tags": "log logarithm"
+    },
+    {
+      "title": "What is Flux Balance Analysis?",
+      "type": "article",
+      "file": "pdf/bioinformatics/what_is_flux_balance_analysis.pdf",
+      "meta": "A primer on flux balance analysis for constraint-based modeling of metabolic networks.",
+      "tags": "flux-balance-analysis metabolic-networks linear-programming systems-biology"
+    },
+    {
+      "title": "Simplex LP",
+      "type": "article",
+      "file": "pdf/deterministic_modelling/numerical_optimization/continuous_optimization/Simplex_LP.pdf",
+      "meta": "Description of the Simplex Algorithm for linear programming.",
+      "tags": "linear-programming optimization pivot-algorithm operations-research"
     }
   ]
 }

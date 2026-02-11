@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Computational & Statistical Methods Library</title>
+  <title>Scientific Modelling Library</title>
   <link rel="stylesheet" href="assets/style.css?v=2" />
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d0fc42587e140e58a550de159dfdc05"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -27,7 +27,7 @@
 	  Viewing and navigation are handled entirely by your browser’s built-in PDF viewer.
       </p>
       <div class="social">
-	<a href="https://github.com/Thomas-Rauter/computational-and-statistical-methods-library"
+	<a href="https://github.com/Thomas-Rauter/scientific-modelling-library"
 	   target="_blank" rel="noopener noreferrer"
 	   aria-label="GitHub repository">
 	  <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -123,7 +123,7 @@
 
       d.appendChild(el("summary", { class: "folder-title" }, [
         el("span", { class: "folder-icon" }),
-        el("span", { class: "folder-name", text: node.name })
+        el("span", { class: "folder-name", text: node.name.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()) })
       ]));
 
       const children = el("div", { class: "children" });
@@ -181,9 +181,72 @@
       const root = makeFolder(lib.root || "pdf");
       lib.documents.forEach(d => addDoc(root, lib.root || "pdf", d));
 
-      const rendered = renderFolder(root, true);
-      rendered.querySelector("summary").remove(); // hide root label
-      treeRoot.appendChild(rendered.querySelector(".children"));
+
+
+
+
+
+
+
+
+      // --- Custom top-level layout: Pillars on top, Methods grouped, Domains last ---
+      const METHODS = ["stochastics", "machine_learning", "deterministic_modelling"];
+
+      function sectionHeading(text) {
+        return el("h2", { class: "section-title", text });
+      }
+
+      function pretty(name) {
+        return name.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      }
+
+      // Split root children into: root-level files vs top-level folders
+      const rootFiles = [];
+      const rootFolders = new Map();
+
+      for (const [, child] of root.children.entries()) {
+        if (child.kind === "file") rootFiles.push(child.doc);
+        else if (child.kind === "folder") rootFolders.set(child.name, child);
+      }
+
+      // 1) Pillars PDF shown at the very top (no extra nesting)
+      // If multiple root PDFs exist, they will all show here.
+      rootFiles
+        .sort((a, b) => a.title.localeCompare(b.title))
+        .forEach(doc => treeRoot.appendChild(renderFile(doc)));
+
+      // 2) Methods = the three pillars grouped together
+      treeRoot.appendChild(sectionHeading("General Methods"));
+      METHODS.forEach(name => {
+        const folder = rootFolders.get(name);
+        if (!folder) return;
+        treeRoot.appendChild(renderFolder(folder, false));
+        rootFolders.delete(name);
+      });
+
+      // 3) Domains at the bottom
+      const domains = rootFolders.get("domains");
+      if (domains) {
+        treeRoot.appendChild(sectionHeading("Domains"));
+        treeRoot.appendChild(renderFolder(domains, false));
+        rootFolders.delete("domains");
+      }
+
+      // 4) Any remaining unexpected top-level folders (optional)
+      if (rootFolders.size) {
+        treeRoot.appendChild(sectionHeading("Domain Specific Methods"));
+        [...rootFolders.values()]
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .forEach(folder => treeRoot.appendChild(renderFolder(folder, false)));
+      }
+
+
+
+
+
+
+
+
 
       // Search-as-you-type
       q.addEventListener("input", () => applySearch(q.value));

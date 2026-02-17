@@ -211,3 +211,18 @@ footer {
 }
 
 
+.btn {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;              /* makes it feel clickable */
+}
+
+.btn svg {
+  display: block;               /* prevents inline spacing issues */
+}
+

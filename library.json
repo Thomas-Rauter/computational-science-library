@@ -1,13 +1,13 @@
 {
-  "title": "Scientific Modelling Library",
-  "subtitle": "Copyright-free PDF documents on methods for scientific modelling.",
+  "title": "Bioinformatics Methods Library",
+  "subtitle": "Open-access PDF documents on methods for data analysis and modelling in bioinformatics and computational biology.",
   "root": "pdf",
   "documents": [
     {
       "title": "Scientific Modelling Pillars",
       "type": "article",
       "file": "pdf/scientific_modelling_pillars.pdf",
-      "meta": "Overview of the three core paradigms of scientific modelling.",
+      "meta": "Overview of the three core paradigms of scientific modelling and data analysis.",
       "tags": ""
     },
     {
@@ -44,6 +44,13 @@
       "file": "pdf/stochastics/statistics/estimation/maximum_likelihood.pdf",
       "meta": "An introduction to maximum likelihood estimation for statistical parameter inference.",
       "tags": "maximum likelihood estimation likelihood inference statistics"
+    },
+    {
+      "title": "p-Value",
+      "type": "article",
+      "file": "pdf/stochastics/statistics/hypothesis_testing/p_value.pdf",
+      "meta": "A concise overview of p-values, multiple testing corrections, and false discovery rate control methods.",
+      "tags": "p-values multiple-testing FDR statistical-inference"
     },
     {
       "title": "t-Test",
@@ -102,25 +109,39 @@
       "tags": "probability statistics cheatsheet random variables distributions Bayes"
     },
     {
-      "title": "Over-Representation and Gene Set Enrichment Analysis",
+      "title": "Gene-set Tests",
       "type": "article",
-      "file": "pdf/bioinformatics/enrichment.pdf",
+      "file": "pdf/functional_analysis/gene_set_tests.pdf",
       "meta": "An overview of ORA and GSEA methods for functional enrichment analysis.",
       "tags": "ora fgsea"
     },
     {
       "title": "Logarithm Cheatsheet",
       "type": "article",
-      "file": "pdf/bioinformatics/logarithm_cheatsheet.pdf",
+      "file": "pdf/foundations/logarithm_cheatsheet.pdf",
       "meta": "An intuitive one-page guide to logarithms with emphasis on log₂ and fold-change interpretation in biology.",
       "tags": "log logarithm"
     },
     {
       "title": "What is Flux Balance Analysis?",
       "type": "article",
-      "file": "pdf/bioinformatics/what_is_flux_balance_analysis.pdf",
+      "file": "pdf/systems_biology/what_is_flux_balance_analysis.pdf",
       "meta": "A primer on flux balance analysis for constraint-based modeling of metabolic networks.",
       "tags": "flux-balance-analysis metabolic-networks linear-programming systems-biology"
+    },
+    {
+      "title": "Empirical Bayes Variance Moderation (limma)",
+      "type": "article",
+      "file": "pdf/differential_expression/eb_variance_moderation.pdf",
+      "meta": "A formal treatment of empirical Bayes variance moderation in high-dimensional linear models.",
+      "tags": "empirical-bayes variance-shrinkage linear-models limma"
+    },
+    {
+      "title": "voom Paper (Smyth et al., 2014)",
+      "type": "article",
+      "file": "pdf/differential_expression/2014_Smyth_voom.pdf",
+      "meta": "voom: precision weights unlock linear model analysis tools for RNA-seq read counts",
+      "tags": "voom RNA-seq linear-models limma"
     },
     {
       "title": "Simplex LP",
@@ -128,6 +149,13 @@
       "file": "pdf/deterministic_modelling/numerical_optimization/continuous_optimization/Simplex_LP.pdf",
       "meta": "Description of the Simplex Algorithm for linear programming.",
       "tags": "linear-programming optimization pivot-algorithm operations-research"
+    },
+    {
+      "title": "Bayesian Data Assimilation",
+      "type": "article",
+      "file": "pdf/hybrid_modelling/Sto_plus_Det/Bayesian_data_assimilation.pdf",
+      "meta": "Bayesian data assimilation is the probabilistic fusion of observational data with mechanistic model forecasts to estimate the system state under uncertainty.",
+      "tags": "BayesianInference HybridModelling DeterministicSolvers Stochastics"
     }
   ]
 }

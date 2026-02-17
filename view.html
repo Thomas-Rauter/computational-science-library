@@ -37,13 +37,6 @@
       border: 0;
     }
 
-    .btn {
-      padding: 6px 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-    }
-
     .btn:hover { border-color: #cfcfcf; }
   </style>
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d0fc42587e140e58a550de159dfdc05"}'></script><!-- End Cloudflare Web Analytics -->
@@ -53,7 +46,21 @@
   <div class="topbar">
     <a class="btn" href="./">← Library</a>
     <div class="filename" id="name"></div>
-    <a class="btn" id="download" href="#" download>Download</a>
+    <a class="btn" id="download" href="#" download aria-label="Download">
+    <svg xmlns="http://www.w3.org/2000/svg" 
+       width="18" height="18" 
+       viewBox="0 0 24 24" 
+       fill="none" 
+       stroke="currentColor" 
+       stroke-width="2" 
+       stroke-linecap="round" 
+       stroke-linejoin="round"
+       style="vertical-align: middle;">
+       <path d="M12 3v12"></path>
+       <path d="M7 10l5 5 5-5"></path>
+       <path d="M5 21h14"></path>
+    </svg>
+    </a>
   </div>
 
   <iframe id="frame" title="PDF viewer"></iframe>

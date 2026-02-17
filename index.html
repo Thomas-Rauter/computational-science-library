@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Scientific Modelling Library</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <title>BML</title>
   <link rel="stylesheet" href="assets/style.css?v=2" />
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d0fc42587e140e58a550de159dfdc05"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -27,7 +28,7 @@
 	  Viewing and navigation are handled entirely by your browser’s built-in PDF viewer.
       </p>
       <div class="social">
-	<a href="https://github.com/Thomas-Rauter/scientific-modelling-library"
+	<a href="https://github.com/Thomas-Rauter/SciMethods"
 	   target="_blank" rel="noopener noreferrer"
 	   aria-label="GitHub repository">
 	  <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -181,16 +182,8 @@
       const root = makeFolder(lib.root || "pdf");
       lib.documents.forEach(d => addDoc(root, lib.root || "pdf", d));
 
-
-
-
-
-
-
-
-
       // --- Custom top-level layout: Pillars on top, Methods grouped, Domains last ---
-      const METHODS = ["stochastics", "machine_learning", "deterministic_modelling"];
+      const METHODS = ["stochastics", "machine_learning", "deterministic_modelling", "hybrid_modelling"];
 
       function sectionHeading(text) {
         return el("h2", { class: "section-title", text });
@@ -234,19 +227,11 @@
 
       // 4) Any remaining unexpected top-level folders (optional)
       if (rootFolders.size) {
-        treeRoot.appendChild(sectionHeading("Domain Specific Methods"));
+        treeRoot.appendChild(sectionHeading("Bioinformatics-Specific Methods"));
         [...rootFolders.values()]
           .sort((a, b) => a.name.localeCompare(b.name))
           .forEach(folder => treeRoot.appendChild(renderFolder(folder, false)));
       }
-
-
-
-
-
-
-
-
 
       // Search-as-you-type
       q.addEventListener("input", () => applySearch(q.value));

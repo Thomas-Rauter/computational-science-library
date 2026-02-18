@@ -52,29 +52,27 @@ The library is organised around three methodological pillars:
 
 Combinations of these form the domain of **Hybrid Modelling**.
 
-## Feedback and Suggestions
 
-BML is a curated personal project.
+## Update Document List
 
-If you would like to suggest a document for inclusion, you may open a GitHub Issue including:
+1. Place the PDF file in the appropriate subdirectory inside the `pdf/` directory.  
+   (Use the `__ROOT__` sheet in `library.ods` for files that should appear directly under `pdf/`.)
 
--   A direct link to the PDF\
--   A short explanation of why the document provides a clear and pedagogical treatment of a core method\
--   The license or confirmation that the document is openly accessible
+2. Add or update the corresponding entry in `library.ods`.
 
-All suggestions are reviewed individually. Inclusion decisions are based on clarity, relevance, and licensing status.
+3. Regenerate the JSON file.
 
-## Licensing and Concerns
+### macOS / Linux
 
-If you have concerns regarding:
+```bash
+python3 make_library_json.py library.ods -o library.json
+```
 
--   Licensing or copyright status\
--   The placement of a document within the directory structure\
--   Whether a document meets the stated inclusion criteria
+### Windows (PowerShell)
 
-please open a GitHub Issue describing the concern clearly and including any relevant documentation.
-
-Documents found to violate licensing terms or fall outside the defined scope will be corrected or removed as appropriate.
+``` powershell
+python make_library_json.py library.ods -o library.json
+```
 
 ## Run Website Locally
 

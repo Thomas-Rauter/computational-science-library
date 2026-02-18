@@ -4,81 +4,109 @@
   "root": "pdf",
   "documents": [
     {
-      "title": "Scientific Modelling Pillars",
+      "title": "Simplex LP",
       "type": "article",
-      "file": "pdf/scientific_modelling_pillars.pdf",
-      "meta": "Overview of the three core paradigms of scientific modelling and data analysis.",
+      "file": "pdf/deterministic_modelling/numerical_optimization/continuous_optimization/Simplex_LP.pdf",
+      "meta": "Description of the Simplex Algorithm for linear programming.",
+      "tags": "linear-programming optimization pivot-algorithm operations-research"
+    },
+    {
+      "title": "Linear Models Empirical Bayes (Smyth, 2004)",
+      "type": "article",
+      "file": "pdf/differential_expression/limma/2004_Smyth_lm-EB.pdf",
+      "meta": "",
+      "tags": "RNA-seq linear-models limma"
+    },
+    {
+      "title": "TREAT (Smyth et al., 2009)",
+      "type": "article",
+      "file": "pdf/differential_expression/limma/2009_Smyth_TREAT.pdf",
+      "meta": "",
+      "tags": "RNA-seq linear-models limma"
+    },
+    {
+      "title": "voom Paper (Smyth et al., 2014)",
+      "type": "article",
+      "file": "pdf/differential_expression/limma/2014_Smyth_voom.pdf",
+      "meta": "voom: precision weights unlock linear model analysis tools for RNA-seq read counts",
+      "tags": "voom RNA-seq linear-models limma"
+    },
+    {
+      "title": "limma Software Package (Smyth et al., 2015)",
+      "type": "article",
+      "file": "pdf/differential_expression/limma/2015_Smyth_limma-software.pdf",
+      "meta": "",
+      "tags": "RNA-seq linear-models limma"
+    },
+    {
+      "title": "limma Robust Hyperparameters (Smyth et al., 2016)",
+      "type": "article",
+      "file": "pdf/differential_expression/limma/2016_Smyth_limma_robust-hyperparams.pdf",
+      "meta": "",
+      "tags": "RNA-seq linear-models limma"
+    },
+    {
+      "title": "Empirical Bayes Variance Moderation (limma)",
+      "type": "article",
+      "file": "pdf/differential_expression/limma/eb_variance_moderation.pdf",
+      "meta": "A formal treatment of empirical Bayes variance moderation in high-dimensional linear models.",
+      "tags": "empirical-bayes variance-shrinkage linear-models limma"
+    },
+    {
+      "title": "limma voom",
+      "type": "article",
+      "file": "pdf/differential_expression/limma/limma_voom.pdf",
+      "meta": "Mean–variance modeling for RNA-seq linear analysis",
+      "tags": "voom RNA-seq linear-models limma"
+    },
+    {
+      "title": "Logarithm Cheatsheet",
+      "type": "article",
+      "file": "pdf/foundations/logarithm_cheatsheet.pdf",
+      "meta": "An intuitive one-page guide to logarithms with emphasis on log₂ and fold-change interpretation in biology.",
+      "tags": "log logarithm"
+    },
+    {
+      "title": "Gene-set Tests",
+      "type": "article",
+      "file": "pdf/functional_analysis/gene_set_tests.pdf",
+      "meta": "An overview of ORA and GSEA methods for functional enrichment analysis.",
+      "tags": "ora fgsea"
+    },
+    {
+      "title": "GSEA original paper (Mesirov et al., 2005)",
+      "type": "article",
+      "file": "pdf/functional_analysis/2005_Mesirov_GSEA-original.pdf",
+      "meta": "",
       "tags": ""
     },
     {
-      "title": "Linear Models in Science",
-      "type": "book",
-      "file": "pdf/stochastics/statistics/regression/Linear_Models_in_Science.pdf",
-      "meta": "An introduction to linear models with a focus on scientific data analysis and interpretation.",
-      "tags": "linear models mixed regression glm"
-    },
-    {
-      "title": "Linear Models with R (2nd ed.) — Julian J. Faraway",
-      "type": "book",
-      "file": "pdf/stochastics/statistics/regression/Linear Models With R 2nd Edition.pdf",
-      "meta": "An applied introduction to classical linear models.",
-      "tags": "linear-models regression diagnostics applied statistics R"
-    },
-    {
-      "title": "Splines",
+      "title": "ROAST paper (Smyth et al., 2010)",
       "type": "article",
-      "file": "pdf/stochastics/statistics/regression/splines.pdf",
-      "meta": "Description of B-splines and natural cubic splines.",
-      "tags": "splines B-splines natural-cubic-splines"
+      "file": "pdf/functional_analysis/2010_Smyth_ROAST.pdf",
+      "meta": "",
+      "tags": ""
     },
     {
-      "title": "Spline Curves",
+      "title": "Camera paper (Smyth et al., 2012)",
       "type": "article",
-      "file": "pdf/stochastics/statistics/regression/spline_curves.pdf",
-      "meta": "Introduction to spline curves as piecewise cubic polynomial curves.",
-      "tags": "splines"
+      "file": "pdf/functional_analysis/2012_Smyth_Camera.pdf",
+      "meta": "",
+      "tags": ""
     },
     {
-      "title": "Maximum Likelihood",
+      "title": "Bayesian Data Assimilation",
       "type": "article",
-      "file": "pdf/stochastics/statistics/estimation/maximum_likelihood.pdf",
-      "meta": "An introduction to maximum likelihood estimation for statistical parameter inference.",
-      "tags": "maximum likelihood estimation likelihood inference statistics"
+      "file": "pdf/hybrid_modelling/Sto_plus_Det/Bayesian_data_assimilation.pdf",
+      "meta": "Bayesian data assimilation is the probabilistic fusion of observational data with mechanistic model forecasts to estimate the system state under uncertainty.",
+      "tags": "BayesianInference HybridModelling DeterministicSolvers Stochastics"
     },
     {
-      "title": "p-Value",
+      "title": "Trees and Tree-Ensembles",
       "type": "article",
-      "file": "pdf/stochastics/statistics/hypothesis_testing/p_value.pdf",
-      "meta": "A concise overview of p-values, multiple testing corrections, and false discovery rate control methods.",
-      "tags": "p-values multiple-testing FDR statistical-inference"
-    },
-    {
-      "title": "t-Test",
-      "type": "article",
-      "file": "pdf/stochastics/statistics/hypothesis_testing/t-test.pdf",
-      "meta": "Step-by-step explanation of the t-test for comparing means and assessing statistical significance.",
-      "tags": "t-test hypothesis testing means student test"
-    },
-    {
-      "title": "F-Test",
-      "type": "article",
-      "file": "pdf/stochastics/statistics/hypothesis_testing/F-test.pdf",
-      "meta": "A structured derivation of the F-test for comparing variances and evaluating nested linear models.",
-      "tags": "f-test anova regression variance model comparison"
-    },
-    {
-      "title": "Levene’s Test",
-      "type": "article",
-      "file": "pdf/stochastics/statistics/hypothesis_testing/Levenes_test.pdf",
-      "meta": "A robust procedure for testing equality of variances across multiple groups before ANOVA or regression.",
-      "tags": "levene test homoscedasticity variance equality brown forsythe"
-    },
-    {
-      "title": "Tests for Categorical Data",
-      "type": "article",
-      "file": "pdf/stochastics/statistics/hypothesis_testing/tests_for_categorical_data.pdf",
-      "meta": "Overview of binomial tests, Fisher’s exact test, and chi-square tests for contingency tables.",
-      "tags": "categorical data binomial test fisher exact chi-square independence"
+      "file": "pdf/machine_learning/supervised_learning/trees_and_tree-ensembles.pdf",
+      "meta": "A formal introduction to decision trees and tree-based ensemble methods.",
+      "tags": "decision-trees tree-ensembles random-forests boosting gradient-boosting machine-learning"
     },
     {
       "title": "Clustering Methods",
@@ -88,11 +116,11 @@
       "tags": "clustering unsupervised learning kmeans hierarchical dbscan"
     },
     {
-      "title": "Trees and Tree-Ensembles",
+      "title": "Scientific Modelling Pillars",
       "type": "article",
-      "file": "pdf/machine_learning/supervised_learning/trees_and_tree-ensembles.pdf",
-      "meta": "A formal introduction to decision trees and tree-based ensemble methods.",
-      "tags": "decision-trees tree-ensembles random-forests boosting gradient-boosting machine-learning"
+      "file": "pdf/scientific_modelling_pillars.pdf",
+      "meta": "Overview of the three core paradigms of scientific modelling and data analysis.",
+      "tags": ""
     },
     {
       "title": "Probability Distributions Handbook",
@@ -109,18 +137,81 @@
       "tags": "probability statistics cheatsheet random variables distributions Bayes"
     },
     {
-      "title": "Gene-set Tests",
+      "title": "Maximum Likelihood",
       "type": "article",
-      "file": "pdf/functional_analysis/gene_set_tests.pdf",
-      "meta": "An overview of ORA and GSEA methods for functional enrichment analysis.",
-      "tags": "ora fgsea"
+      "file": "pdf/stochastics/statistics/estimation/maximum_likelihood.pdf",
+      "meta": "An introduction to maximum likelihood estimation for statistical parameter inference.",
+      "tags": "maximum likelihood estimation likelihood inference statistics"
     },
     {
-      "title": "Logarithm Cheatsheet",
+      "title": "F-Test",
       "type": "article",
-      "file": "pdf/foundations/logarithm_cheatsheet.pdf",
-      "meta": "An intuitive one-page guide to logarithms with emphasis on log₂ and fold-change interpretation in biology.",
-      "tags": "log logarithm"
+      "file": "pdf/stochastics/statistics/hypothesis_testing/F-test.pdf",
+      "meta": "A structured derivation of the F-test for comparing variances and evaluating nested linear models.",
+      "tags": "f-test anova regression variance model comparison"
+    },
+    {
+      "title": "Levene’s Test",
+      "type": "article",
+      "file": "pdf/stochastics/statistics/hypothesis_testing/Levenes_test.pdf",
+      "meta": "A robust procedure for testing equality of variances across multiple groups before ANOVA or regression.",
+      "tags": "levene test homoscedasticity variance equality brown forsythe"
+    },
+    {
+      "title": "p-Value",
+      "type": "article",
+      "file": "pdf/stochastics/statistics/hypothesis_testing/p_value.pdf",
+      "meta": "A concise overview of p-values, multiple testing corrections, and false discovery rate control methods.",
+      "tags": "p-values multiple-testing FDR statistical-inference"
+    },
+    {
+      "title": "t-Test",
+      "type": "article",
+      "file": "pdf/stochastics/statistics/hypothesis_testing/t-test.pdf",
+      "meta": "Step-by-step explanation of the t-test for comparing means and assessing statistical significance.",
+      "tags": "t-test hypothesis testing means student test"
+    },
+    {
+      "title": "Tests for Categorical Data",
+      "type": "article",
+      "file": "pdf/stochastics/statistics/hypothesis_testing/tests_for_categorical_data.pdf",
+      "meta": "Overview of binomial tests, Fisher’s exact test, and chi-square tests for contingency tables.",
+      "tags": "categorical data binomial test fisher exact chi-square independence"
+    },
+    {
+      "title": "Linear Models with R (2nd ed.) — Julian J. Faraway",
+      "type": "book",
+      "file": "pdf/stochastics/statistics/regression/Linear Models With R 2nd Edition.pdf",
+      "meta": "An applied introduction to classical linear models.",
+      "tags": "linear-models regression diagnostics applied statistics R"
+    },
+    {
+      "title": "Linear Models in Science",
+      "type": "book",
+      "file": "pdf/stochastics/statistics/regression/Linear_Models_in_Science.pdf",
+      "meta": "An introduction to linear models with a focus on scientific data analysis and interpretation.",
+      "tags": "linear models mixed regression glm"
+    },
+    {
+      "title": "Batch Effect Removal via Linear Models",
+      "type": "article",
+      "file": "pdf/stochastics/statistics/regression/lm_batch_correction.pdf",
+      "meta": "A concise introduction to regression-based batch correction using linear models.",
+      "tags": "linear-models batch-effect"
+    },
+    {
+      "title": "Spline Curves",
+      "type": "article",
+      "file": "pdf/stochastics/statistics/regression/spline_curves.pdf",
+      "meta": "Introduction to spline curves as piecewise cubic polynomial curves.",
+      "tags": "splines"
+    },
+    {
+      "title": "Splines",
+      "type": "article",
+      "file": "pdf/stochastics/statistics/regression/splines.pdf",
+      "meta": "Description of B-splines and natural cubic splines.",
+      "tags": "splines B-splines natural-cubic-splines"
     },
     {
       "title": "What is Flux Balance Analysis?",
@@ -128,35 +219,6 @@
       "file": "pdf/systems_biology/what_is_flux_balance_analysis.pdf",
       "meta": "A primer on flux balance analysis for constraint-based modeling of metabolic networks.",
       "tags": "flux-balance-analysis metabolic-networks linear-programming systems-biology"
-    },
-    {
-      "title": "Empirical Bayes Variance Moderation (limma)",
-      "type": "article",
-      "file": "pdf/differential_expression/eb_variance_moderation.pdf",
-      "meta": "A formal treatment of empirical Bayes variance moderation in high-dimensional linear models.",
-      "tags": "empirical-bayes variance-shrinkage linear-models limma"
-    },
-    {
-      "title": "voom Paper (Smyth et al., 2014)",
-      "type": "article",
-      "file": "pdf/differential_expression/2014_Smyth_voom.pdf",
-      "meta": "voom: precision weights unlock linear model analysis tools for RNA-seq read counts",
-      "tags": "voom RNA-seq linear-models limma"
-    },
-    {
-      "title": "Simplex LP",
-      "type": "article",
-      "file": "pdf/deterministic_modelling/numerical_optimization/continuous_optimization/Simplex_LP.pdf",
-      "meta": "Description of the Simplex Algorithm for linear programming.",
-      "tags": "linear-programming optimization pivot-algorithm operations-research"
-    },
-    {
-      "title": "Bayesian Data Assimilation",
-      "type": "article",
-      "file": "pdf/hybrid_modelling/Sto_plus_Det/Bayesian_data_assimilation.pdf",
-      "meta": "Bayesian data assimilation is the probabilistic fusion of observational data with mechanistic model forecasts to estimate the system state under uncertainty.",
-      "tags": "BayesianInference HybridModelling DeterministicSolvers Stochastics"
     }
   ]
 }
-
